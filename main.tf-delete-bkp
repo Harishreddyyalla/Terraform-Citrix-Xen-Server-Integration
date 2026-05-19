@@ -1,0 +1,14 @@
+terraform {
+  required_version = ">= 1.0"
+}
+
+resource "null_resource" "bulk_vm_destroy" {
+
+  triggers = {
+    config_hash = filemd5("vm_config.json")
+  }
+
+  provisioner "local-exec" {
+    command = "python3 scripts/destroy_vm.py"
+  }
+}

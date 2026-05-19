@@ -1,0 +1,33 @@
+[
+  {
+    "vm_name": "APP-VM-01",
+    "template": "Ubuntu-22-Template",
+    "description": "Production Application VM",
+    "tags": ["Production", "Linux"],
+    "vcpus": 8,
+    "sockets": 2,
+    "cores_per_socket": 4,
+    "memory_gb": 16,
+    "os_disk_gb": 100,
+    "data_disks": [200, 300],
+    "network": "MGMT-Zabbix"
+  },
+
+  {
+  "vm_name": "APP-VM-02",
+  "template": "Ubuntu-22-Template",
+  "description": "Second Application VM",
+  "tags": ["UAT", "Linux"],
+  "vcpus": 10,
+  "sockets": 2,
+  "cores_per_socket": 5,
+  "memory_gb": 8,
+  "os_disk_gb": 80,
+  "data_disks": [100, 150],
+  "networks": [
+          "MGMT-Zabbix",
+          "PHY-MGMT"
+   ]
+  }
+]
+
